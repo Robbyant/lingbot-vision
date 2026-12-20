@@ -153,14 +153,15 @@ Images are loaded as RGB, resized according to `--size` and `--mode`, aligned to
 
 ### Checkpoint format
 
-Released checkpoints are `.pt` files containing backbone weights only — no optimizer states, projection heads, or training-time boundary heads. The loader accepts a raw state dict or a dictionary with a `backbone` entry:
+Released checkpoints are `.pt` files containing backbone weights only — no optimizer states, projection heads, or training-time boundary heads. They store the weights under a `model` entry. The loader also accepts a raw state dict or a dictionary with a `backbone` entry:
 
 ```python
+{"model": state_dict}  # released checkpoints
 state_dict
 {"backbone": state_dict}
 ```
 
-If checkpoint keys are prefixed with `backbone.`, the loader strips the prefix automatically.
+If checkpoint keys are prefixed with `backbone.`, the loader strips the prefix automatically. Loading stops with an error if any backbone weight is missing.
 
 ## 📖 Citation
 
