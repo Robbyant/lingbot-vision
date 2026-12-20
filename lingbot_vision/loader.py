@@ -298,11 +298,11 @@ def load_backbone(cfg, ckpt, device="cuda", dtype=torch.float32, verbose=True):
         )
         if unexpected:
             print(f"[lingbot_vision] unexpected first 5: {list(unexpected)[:5]}")
-    if len(missing) > 0.5 * n_params:
+    if missing:
         raise RuntimeError(
             f"checkpoint does not match the config: {len(missing)} of {n_params} "
             f"backbone parameters are missing (e.g. {list(missing)[:3]}); "
-            "check that the config and weights belong to the same model variant"
+            "check that the file is complete and that the config and weights belong to the same model variant"
         )
 
     model = model.to(device).to(dtype).eval()
